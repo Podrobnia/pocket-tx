@@ -1,0 +1,207 @@
+.wordmark { font-weight: 800; letter-spacing: -.035em; }
+.wordmark span { font-size: .79em; font-weight: 800; letter-spacing: -.015em; background: #eee5f6; color: #74519b; border-radius: 6px; padding: 2px 6px; margin-left: 6px; }
+.toolbar { min-width: 0; }
+.filters { min-width: 0; overflow-x: auto; padding: 4px 1px; scrollbar-width: thin; scrollbar-color: #dbd3e2 transparent; }
+.filters button, .view-switch { flex: 0 0 auto; }
+:root { --restaurant-pin: #526b35; --fitness-pin: #9c3e42; }
+.category.fitness,.filters [data-filter="fitness"] .icon { color: var(--fitness-pin); }
+.dot.fitness { background: var(--fitness-pin); }
+.pictogram.fitness { background: #fae7e5; color: var(--fitness-pin); }
+.category.restaurant,.filters [data-filter="restaurant"] .icon { color: var(--restaurant-pin); }
+.dot.restaurant { background: var(--restaurant-pin); }
+.pictogram.restaurant { background: #eaf0e2; color: var(--restaurant-pin); }
+.category.nightlife,.filters [data-filter="nightlife"] .icon { color: #a24979; }
+.category.sights,.filters [data-filter="sights"] .icon { color: #966a22; }
+.category.youth,.filters [data-filter="youth"] .icon { color: #397c92; }
+.category.bus,.category.rail { color: #365e8c; }
+.filters button[aria-pressed="true"] .icon { color: white; }
+.dot.nightlife { background: #a24979; } .dot.sights { background: #b3873a; } .dot.youth { background: #438c9b; } .dot.bus { background: #4376a7; } .dot.rail { background: #564373; }
+.map-legend { max-width: calc(100% - 78px); flex-wrap: wrap; row-gap: 4px; pointer-events: none; }
+.map-legend:empty { display: none; }
+.pictogram { display: grid; place-items: center; background: #e8eaf5; color: #68608b; }
+.pictogram.sights { background: #f4eddd; color: #987733; } .pictogram.youth { background: #e3f0f3; color: #428293; }
+.pictogram.bus { background: #e7eef6; color:#4b7093; } .pictogram.rail { background: #ede8f3; color: #725490; }
+.pictogram .icon { width: 30px; height: 30px; stroke-width: 1.4; }
+.actions { flex-wrap: wrap; }
+.dialog-body:first-of-type .dialog-heading { padding-right: 12px; }
+.transit-hero { background: linear-gradient(110deg,#262b41,#2b344c 64%,#36435b); }
+.transit-hero .hero-art { display: none; }
+.transit-hero em { color: #c4deee; }
+#transit-art { position: absolute; z-index: -1; top: 0; right: 0; width: 56%; height: 100%; mask-image: linear-gradient(90deg,transparent 0,#000 22%,#000 95%); opacity: .9; }
+#route-bar { border: 1px solid var(--line); background: white; border-radius: 12px; margin: -2px 0 14px; padding: 12px 15px; }
+.line-toolbar, .timetable-links { display: flex; align-items: center; gap: 10px; }
+.line-toolbar { flex-wrap: wrap; }
+.direction-field { display: grid; gap: 3px; flex: 0 1 32rem; min-width: 0; font-size: 12px; color: var(--muted); }
+.direction-input { position: relative; }
+.direction-input select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+.direction-face { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised,#faf8fc); }
+.direction-face .icon { width: 16px; height: 16px; flex: none; color: var(--purple); }
+.direction-value { color: var(--ink); font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.direction-variant { display: block; font-size: 12px; color: var(--muted); }
+.direction-input:hover .direction-face { border-color: var(--purple); }
+.direction-input select:focus-visible + .direction-face { outline: 3px solid var(--purple); outline-offset: 2px; }
+@media (forced-colors: active) { .direction-input select:focus-visible + .direction-face { outline-color: Highlight; } }
+.all-lines { color: var(--purple); font-weight: 650; font-size: 13px; }
+.timetable-links { flex-wrap: wrap; margin-top: 9px; gap: 7px 17px; }
+.timetable-links a { font-size: 11px; }
+.route-notice { margin: 8px 0 0; font-size: 12px; color: #70562a; }
+.route-row { border-bottom: 1px solid var(--line); }
+.route-row>button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 19px; text-align: left; }
+.route-row>button:hover { background: #f8f6fa; }
+.route-row>button>span:nth-child(2) { min-width: 0; display: grid; gap: 2px; color: #554f5b; font-size: 13px; }
+.route-row b { color: var(--ink); font-size: 15px; font-weight: 700; }
+.route-row small { font-size: 11px; color: var(--muted); }
+.route-row>button>.icon { width: 15px; height: 15px; color: #918599; margin-left: auto; }
+.line-no { display: inline-grid; place-items: center; min-width: 41px; height: 32px; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: 17px; color: #302b3b; background: color-mix(in srgb,var(--line-color) 20%,white); border-bottom: 3px solid var(--line-color); }
+.line-no,.stop-number { flex-shrink: 0; }
+.route-key { width: 16px; height: 3px; border-radius: 8px; background: #8062a6; }
+.cluster-key { display: grid; place-items: center; border-radius: 4px; background: #376d97; color: white; font: 750 10px/1 var(--font-ui); width: 14px; height: 14px; }
+.stop-number { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #c8d7e5; color: #476d92; font-size: 12px; font-weight: 650; background: #f0f5fa; }
+.list-only .itinerary, .list-only .route-row { border-right: 1px solid var(--line); }
+#transport-info { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+.traffic-google-provider { display: inline-flex; gap: 5px; align-items: center; padding: 6px 10px; text-decoration: none; font-size: 13px; font-weight: 600; color: var(--purple); }
+.traffic-google-provider .icon { width: 13px; height: 13px; }
+#transport-info a { font-size: 11px; }
+#transit-live {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 5px 16px; padding: 9px 14px; margin-bottom: 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--surface, #fff); color: var(--ink);
+}
+.transit-live-reading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+.transit-live-tools, #transit-live-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.transit-live-tools button { min-height: 32px; }
+#transit-live-status { font-size: 13px; font-weight: 750; }
+#transit-live-status::before {
+  content: ''; display: inline-block; margin-inline-end: 7px; width: 8px; height: 8px;
+  border-radius: 50%; background-color: var(--muted);
+}
+#transit-live[data-state="live"] #transit-live-status::before { background-color: var(--events); }
+#transit-live[data-state="recent"] #transit-live-status::before { background-color: #b6832d; }
+#transit-live-time, #transit-motion-note, #transit-live a { font-size: 12px; color: var(--muted); }
+#transit-live-time { font-variant-numeric: tabular-nums; }
+#transit-live a { text-underline-offset: 2px; }
+#bus-arrivals { flex: 1 0 100%; min-width: 0; border-top: 1px solid var(--line); }
+#bus-arrivals summary { display: flex; align-items: center; gap: 7px; min-height: 36px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 750; }
+#bus-arrivals summary::-webkit-details-marker { display: none; }
+#bus-arrivals summary .icon { width: 16px; height: 16px; color: var(--muted); }
+#bus-arrivals summary .icon:last-child { margin-inline-start: auto; }
+#bus-arrivals[open] summary .icon:last-child { transform: rotate(180deg); }
+#bus-arrival-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); gap: 4px 12px; max-height: 114px; overflow-y: auto; margin: 0; padding: 2px 4px 2px 2px; list-style: none; scrollbar-width: thin; }
+#bus-arrival-list li { min-width: 0; }
+#bus-arrival-list button { width: 100%; min-height: 51px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; text-align: start; color: var(--ink); }
+#bus-arrival-list button, .selected-arrival-main { display: grid; align-items: center; grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; }
+#bus-arrival-list button:hover, #bus-arrival-list button[aria-expanded="true"] { background: var(--pale); border-color: var(--purple); }
+#bus-arrival-list button:focus-visible { outline-offset: -2px; }
+#bus-arrival-list .line-no, .selected-arrival-main .line-no { min-width: 31px; height: 28px; padding-inline: 5px; font-size: 14px; border-radius: 6px; border-bottom-width: 2px; }
+.arrival-stop { display: grid; font-size: 13px; line-height: 1.15; gap: 3px; overflow-wrap: anywhere; }
+.arrival-stop small, .selected-arrival-main small, .selected-bus-gps { display: block; font-size: 11px; color: var(--muted); }
+.arrival-minutes { color: var(--events); font-size: 16px; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.arrival-minutes.unavailable { color: var(--muted); font-size: 11px; font-weight: 600; white-space: normal; max-width: 9ch; }
+#transit-selected-bus { position: absolute; z-index: 3; left: 12px; bottom: 56px; width: min(335px,calc(100% - 75px)); border: 1px solid var(--line); border-radius: 10px; background: var(--surface,#fff); color: var(--ink); box-shadow: 0 3px 14px #211a2d30; }
+.selected-arrival-copy { padding: 10px 11px 9px; }
+.selected-arrival-main { padding-inline-end: 22px; }
+.selected-arrival-main b, .selected-arrival-main button { display: block; text-align: start; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.selected-arrival-main button { padding: 0; color: var(--purple); font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+.selected-arrival-main button .icon { width: 12px; height: 12px; vertical-align: middle; }
+.selected-arrival-time { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; }
+.selected-bus-gps { margin-top: 3px; line-height: 1.3; }
+.selected-arrival-close { position: absolute; top: 4px; right: 3px; display: grid; place-items: center; width: 28px; height: 28px; color: var(--muted); }
+.selected-arrival-close .icon { width: 15px; height: 15px; }
+.stop-times { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 15px 0 0; }
+.stop-times h3 { margin: 0 0 7px; font-size: 14px; }
+.stop-times h3 small { font-weight: 450; color: var(--muted); font-size: 11px; }
+.stop-times p { line-height: 1.5; font-size: 12px; color: var(--muted); margin: 5px 0; }
+.line-links { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 14px; }
+.line-chip { display: inline-flex; }
+.line-chip:hover { filter: brightness(.92); }
+.line-chip .line-no { min-width: 26px; height: 23px; border-radius: 5px; font-size: 12px; border-bottom-width: 2px; padding: 0 5px; }
+.stop-times ul { list-style: none; margin: 0; padding: 0; }
+.stop-times li { display: flex; align-items: center; gap: 9px; font-size: 12px; padding: 5px 0; border-top: 1px solid #eeeaf1; }
+.stop-times li>b { font-variant-numeric: tabular-nums; } .timetable-source { margin-top: 9px; }
+.live-board { padding-block: 4px 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.live-board li { border-color: var(--line); }
+.live-board li > b { flex: 0 0 auto; }
+.live-board .line-no { min-width: 27px; height: 23px; padding-inline: 5px; border-radius: 5px; border-width: 2px; font-size: 12px; }
+.live-board li small { display: block; color: var(--muted); font-size: 11px; }
+.board-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.board-footer a { font-size: 11px; color: var(--muted); }
+.service-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 10px; }
+.service-controls label { display: grid; gap: 3px; font-size: 11px; color: var(--muted); }
+.service-controls :is(input, select) { font: 550 13px/1.35 var(--font-ui); background: #fff; padding: 5px 7px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+@media (max-width: 730px), (pointer: coarse) {
+  #bus-arrivals summary, #fit-live-buses, .all-lines, .transit-live-tools .source-link,
+  .timetable-links a, #transport-info a, .board-footer a, .timetable-source a { min-height: 44px; }
+  #transport-info a, .board-footer a, .timetable-source a, .timetable-links a, .transit-live-tools a {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 13px;
+  }
+  .direction-input, .direction-face > div { min-width: 0; }
+  .direction-face { min-height: 48px; }
+  .direction-value, .direction-input select { font-size: 16px; }
+  .direction-input select:active + .direction-face, #bus-arrival-list button:active { background: var(--pale); }
+  .route-row > button:active { background: var(--pale); }
+  .line-chip { flex: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .line-chip .line-no { min-width: 40px; height: 36px; border-radius: 8px; font-size: 15px; }
+  .selected-arrival-close { top: 0; right: 0; width: 44px; height: 44px; }
+  .selected-arrival-close .icon { width: 18px; height: 18px; }
+  .selected-arrival-main { padding-inline-end: 32px; }
+  .selected-arrival-main button { min-height: 44px; }
+  .service-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,144px),1fr)); }
+  .service-controls label { min-width: 0; font-size: 13px; }
+  .service-controls :is(input, select) { min-width: 0; width: 100%; min-height: 44px; font-size: 16px; border-radius: 8px; }
+  .stop-times li { overflow-wrap: anywhere; font-size: 13px; }
+}
+@media (max-width: 730px) {
+  #route-bar { padding: 5px 11px 6px; scroll-margin-top: 8px; }
+  #route-bar .line-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; }
+  .all-lines { justify-self: start; font-size: 14px; }
+  .direction-field { grid-column: 1 / -1; }
+  .timetable-links, .transit-live-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .timetable-links { margin: 0; }
+  .timetable-links a, .transit-live-tools > *, #transit-live-sources a { flex: none; white-space: nowrap; }
+  .route-notice { margin: 0 0 5px; }
+  #transit-live { padding: 9px 10px 6px; gap: 0; }
+  #transit-live-sources { flex-wrap: nowrap; }
+  #fit-live-buses { font-size: 13px; }
+  #bus-arrival-list {
+    position: relative; display: flex; gap: 8px; overflow-x: auto; max-height: none; padding: 2px 0 4px;
+    scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+  }
+  #bus-arrival-list li { flex: 0 0 min(88%, 300px); scroll-snap-align: start; }
+  #bus-arrival-list li:only-child { flex-basis: 100%; }
+  #bus-arrival-list button { height: 100%; min-height: 58px; }
+  #bus-arrivals summary { line-height: 1.25; }
+  #transit-selected-bus { left: 8px; width: min(335px,calc(100% - 70px)); }
+  .selected-arrival-main { grid-template-columns: auto minmax(0,1fr); gap: 3px 8px; }
+  .selected-arrival-main .line-no { grid-row: 1; }
+  .selected-arrival-main > div { grid-column: 2; grid-row: 1 / span 2; }
+  .selected-arrival-main .arrival-minutes { grid-column: 1; justify-self: center; font-size: 14px; }
+  .selected-arrival-main .arrival-minutes.unavailable { font-size: 11px; }
+}
+@media (max-width: 900px) { .filters { gap: 5px; } .filters button { padding: 8px 10px; } }
+@media (max-width: 730px) {
+  .mast-inner { gap: 8px; } .main-nav { gap: 13px; }
+  .filters { flex: 1; } .toolbar { gap: 8px; }
+  .filters button { padding: 8px 10px; } .filters button .icon { display: inline-block; }
+  #transit-art { width: 53%; opacity: .75; }
+  .map-legend { gap: 4px 9px; max-width: calc(100% - 65px); }
+  .map-legend span { font-size: 10px; }
+  .route-row>button { padding: 12px 14px; }
+}
+@media (max-width: 530px) {
+  .mast-inner { justify-content: space-between; }
+  .main-nav { gap: 10px; }
+  .main-nav .icon { display: none; }
+  .main-nav button { font-size: 11px; gap: 2px; }
+  .wordmark { font-size: 17px; }
+  .wordmark img { width: 26px; height: 26px; margin-right: 5px; }
+  .wordmark span { padding: 2px 4px; margin-left: 3px; }
+  .line-toolbar { gap: 6px; }
+  .direction-field { flex-basis: 100%; }
+}
+@media (max-width: 390px) {
+  .mast-inner { display: grid; grid-template-columns: 1fr; gap: 0; height: auto; }
+  .wordmark { padding: 8px 0 2px; }
+  .main-nav { margin: 0; height: 33px; width: 100%; justify-content: space-between; }
+  .main-nav .icon { display: inline-block; width: 13px; height: 13px; }
+  .main-nav button { gap: 4px; }
+}

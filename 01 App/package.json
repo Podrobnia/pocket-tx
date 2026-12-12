@@ -1,0 +1,9 @@
+{
+  "name": "pocket-tx",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

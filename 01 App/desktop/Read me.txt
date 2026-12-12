@@ -1,0 +1,72 @@
+POCKET TX for Windows (64-bit)
+
+Double-click POCKET TX.exe to open the Dobrich city guide. You can also copy
+the entire POCKET TX folder to a USB drive or another Windows PC. Keep the
+files and subfolders next to the executable. No installation is required.
+
+The city map, place directory, Day Planner and Personal Journal work offline.
+Live bus positions, traffic, event updates and online place ratings need internet.
+Google Directions and source links open in your default browser.
+
+Open Transport and choose Plan a route, or choose Plan a route here on any
+place. Start from a place, allow location on your device or choose Drop a pin.
+Click or tap the map and select Use this pin. You can also move the map with
+the arrow keys and press Enter to mark the centre. Choose a date,
+departure or arrival time and travel preference. Show route opens a map with
+dotted walking paths and solid bus segments. Next advances the instructions.
+Start GPS recalculates from your current position for travel now. The X below
+the location arrow stops tracking. On the hotspot, GPS requires the trusted
+HTTPS address on port 4175. You can choose a starting place on the guest page.
+
+In Day Planner, add visits and select Plan travel. Save to day keeps your
+preferences and any manually selected starting pin in your private account.
+Routes are recalculated when opened. POCKET TX
+keeps your GPS position on the device. Live checks use public bus stop IDs.
+
+The bundled Dobrich bus timetable runs through 31 December 2026. A journey
+between visits can include one transfer. Weekend times and walking paths are
+estimates. Check crossing access and confirm your departure before leaving.
+Keep the app open for GPS guidance and stop reminders.
+
+You can bookmark places as a guest. Those bookmarks stay in the open window
+and clear when you reload, close the window or sign in.
+
+For private bookmarks that last, open Saved and choose Sign in. Use the same
+POCKET TX account as your journal and plans. Signing out hides your saved
+places until you sign back in. Import older browser bookmarks only if yours.
+
+Your account records stay on this Windows account. On the original
+development PC, sign in with your existing POCKET TX credentials to use the
+same journal and plans. New desktop accounts on a fresh PC are stored in
+%APPDATA%\POCKET TX\accounts. When the desktop app finds the project's existing
+database, %APPDATA%\POCKET TX\account-location.json records its location.
+Copying the app folder to another computer does not transfer personal records.
+
+Share with people on your hotspot
+
+1. Connect the PC and the guest devices to the same phone hotspot. If the PC
+   provides the hotspot, turn on Windows Mobile hotspot and have guests join it.
+2. Double-click Share on Wi-Fi.cmd. Keep its window open. The first address
+   (http, port 4174) opens the Dobrich map in a guest's browser.
+3. If a guest cannot connect, run Allow Wi-Fi access.cmd and accept the Windows
+   administrator prompt. It allows the two app ports on the selected Wi-Fi
+   interface for devices on that subnet. Hotspots with client isolation must
+   permit connections between devices for local sharing to work.
+4. Close the sharing window to stop. If the network changes, run the launcher
+   again and use the new addresses it displays.
+
+Guests can use their own accounts on the HTTPS address (port 4175) for
+Saved, Day Planner and Personal Journal. For first-time setup, transfer the public
+.cer file shown in the sharing window directly to the guest device, or download
+it from the guide and verify its SHA-256 fingerprint against the host PC.
+Install that certificate as a trusted CA for this hotspot. On Android, find
+Install a certificate in Settings and choose CA certificate. On iPhone or
+iPad, install the downloaded profile, then enable the certificate in Settings
+> General > About > Certificate Trust Settings. On Windows, import it into
+Current User > Trusted Root Certification Authorities. Once trusted, open the
+HTTPS address. Guests' saved places, journal entries and plans are stored on the host PC
+under their individual accounts. Browsing the map needs no certificate.
+
+To rebuild from source, open PowerShell in the project folder and run
+  powershell -ExecutionPolicy Bypass -File ".\desktop\build-windows.ps1"
+The Windows app is written to dist\POCKET TX.

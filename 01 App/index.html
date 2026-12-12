@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#302339">
+  <meta name="pocket-tx-version" content="1.1.0">
+  <meta name="google-maps-browser-key" content="">
+  <meta name="description" content="POCKET TX maps local spots, events, public transport and live traffic in Dobrich, Bulgaria.">
+  <title>POCKET TX · Dobrich city guide</title>
+  <script src="preferences.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/atlas.svg">
+  <link rel="manifest" href="assets/manifest.json">
+  <link rel="apple-touch-icon" href="assets/pocket-192.png">
+  <meta name="apple-mobile-web-app-title" content="POCKET TX">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="traffic.css">
+  <link rel="stylesheet" href="city.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="preferences.css">
+  <link rel="stylesheet" href="private-journal.css">
+  <link rel="stylesheet" href="day-planner.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="gps.css">
+  <link rel="stylesheet" href="journey.css">
+  <script defer src="icons.js"></script>
+  <script defer src="venues.js"></script>
+  <script defer src="ratings.js"></script>
+  <script defer src="google-ratings.js"></script>
+  <script defer src="city-places.js"></script>
+  <script defer src="fitness-places.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="assets/transit/network.js"></script>
+  <script defer src="transit-data.js"></script>
+  <script defer src="place-language.js"></script>
+  <script defer src="assets/map/street-language.js"></script>
+  <script defer src="assets/map/districts.js"></script>
+  <script defer src="assets/map/region.js"></script>
+  <script defer src="bus-motion.js"></script>
+  <script defer src="bus-arrivals.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="gps.js"></script>
+  <script defer src="walk-router.js"></script>
+  <script defer src="journey-router.js"></script>
+  <script defer src="trip-plan.js"></script>
+  <script defer src="traffic.js"></script>
+  <script defer src="transport-view.js"></script>
+  <script defer src="account-session.js"></script>
+  <script defer src="account-saved.js"></script>
+  <script defer src="place-picker.js"></script>
+  <script defer src="private-journal.js"></script>
+  <script defer src="day-plan-store.js"></script>
+  <script defer src="account-plans.js"></script>
+  <script defer src="day-planner.js"></script>
+  <script defer src="pin-picker.js"></script>
+  <script defer src="journey.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explorer"><span data-bg="Към картата и местата">Skip to explorer</span></a>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <a class="wordmark" href="#explore" aria-label="POCKET TX home" data-bg-aria="POCKET TX – начало"><img src="assets/atlas.svg" width="36" height="36" alt="">POCKET <span>TX</span></a>
+      <nav class="main-nav" aria-label="City guide" data-bg-aria="Градски пътеводител">
+        <button id="nav-explore" aria-current="page"><i data-icon="compass"></i><span data-bg="Разгледай">Explore</span></button>
+        <button id="nav-transport"><i data-icon="bus"></i><span data-bg="Транспорт">Transport</span></button>
+        <button id="nav-traffic" aria-haspopup="dialog"><i data-icon="traffic"></i><span data-bg="Трафик">Traffic</span></button>
+        <button id="nav-saved"><i data-icon="bookmark"></i><span data-bg="Запазени">Saved</span><span id="saved-count" hidden></span></button>
+        <button id="nav-planner" type="button" aria-haspopup="dialog"><i data-icon="calendar"></i><span class="stacked-label" data-bg="Планирай ден">Day Planner</span></button>
+        <button id="nav-journal" type="button" aria-haspopup="dialog"><i data-icon="journal"></i><span class="stacked-label" data-bg="Личен дневник">Personal Journal</span></button>
+      </nav>
+      <div class="preferences">
+        <div id="language" class="language-switch" role="radiogroup" aria-label="Interface language" data-bg-aria="Език на интерфейса">
+          <label lang="en" title="English">
+            <input class="sr-only" type="radio" name="language" value="en" aria-label="English">
+            <span class="language-option" aria-hidden="true"><span class="language-name">English</span><span class="language-code">EN</span></span>
+          </label>
+          <label lang="bg" title="Български">
+            <input class="sr-only" type="radio" name="language" value="bg" aria-label="Български">
+            <span class="language-option" aria-hidden="true"><span class="language-name">Български</span><span class="language-code">БГ</span></span>
+          </label>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Dark theme" title="Dark theme" aria-pressed="false"></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="saved-owner" id="saved-guest" hidden>
+      <div>
+        <b data-bg="Временни отметки">Guest bookmarks</b>
+        <span data-bg="Само в този раздел. Изчистват се при презареждане или вход.">Only in this tab. Refreshing or signing in clears them.</span>
+      </div>
+      <button type="button" class="action primary" id="saved-login" data-bg="Вход">Sign in</button>
+    </div>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-art"></div>
+      <canvas id="transit-art" aria-hidden="true" hidden></canvas>
+      <div class="hero-copy">
+        <div class="hero-overline"><i data-icon="pin"></i><span data-bg="ДОБРИЧ, БЪЛГАРИЯ">DOBRICH, BULGARIA</span></div>
+        <h1 id="page-title">Discover <em>Dobrich.</em></h1>
+        <p id="hero-subtitle">Coffee, culture, nightlife, and what’s on around town.</p>
+      </div>
+    </section>
+    <section id="explorer" aria-label="Explore the city" data-bg-aria="Разгледай града">
+      <div id="saved-account" hidden>
+        <div class="saved-owner" id="saved-member">
+          <span><i data-icon="bookmark"></i><span data-bg="Профил">Signed in as</span> <b id="saved-username" dir="auto"></b></span>
+          <button type="button" class="text-btn" id="saved-logout" data-bg="Изход">Sign out</button>
+        </div>
+        <div id="saved-transfer" hidden>
+          <span id="saved-transfer-label"></span>
+          <button type="button" class="action" id="saved-import" data-bg="Добави в профила">Add to my account</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div id="phone-search-slot"></div>
+        <div id="filters" class="filters" role="group" aria-label="Filter by category" data-bg-aria="Филтриране по категория">
+          <button data-filter="all" aria-pressed="true"><i data-icon="grid"></i><span data-bg="Всички">All spots</span></button>
+          <button data-filter="coffee" aria-pressed="false"><i data-icon="coffee"></i><span data-bg="Кафе">Coffee</span></button>
+          <button data-filter="food" aria-pressed="false"><i data-icon="burger"></i><span data-bg="Бързо хранене">Fast food</span></button>
+          <button data-filter="restaurant" aria-pressed="false"><i data-icon="restaurant"></i><span data-bg="Ресторанти">Restaurants</span></button>
+          <button data-filter="nightlife" aria-pressed="false"><i data-icon="nightlife"></i><span data-bg="Нощен живот">Nightlife</span></button>
+          <button data-filter="sights" aria-pressed="false"><i data-icon="sights"></i><span data-bg="Забележителности">Sights</span></button>
+          <button data-filter="youth" aria-pressed="false"><i data-icon="youth"></i><span data-bg="Младежки места">Youth &amp; clubs</span></button>
+          <button data-filter="fitness" aria-pressed="false"><i data-icon="fitness"></i><span data-bg="Фитнес">Fitness</span></button>
+          <button data-filter="events" aria-pressed="false"><i data-icon="calendar"></i><span data-bg="Събития">Events</span></button>
+        </div>
+        <div id="transport-filters" class="filters" role="group" aria-label="Transport directory" data-bg-aria="Градски транспорт" hidden>
+          <button type="button" id="trip-open" aria-haspopup="dialog"><i data-icon="directions"></i><span data-bg="Планирай маршрут">Plan a route</span></button>
+          <button data-transit-tab="routes" aria-pressed="true"><i data-icon="route"></i><span data-bg="Автобусни линии">Bus routes</span></button>
+          <button data-transit-tab="stops" aria-pressed="false"><i data-icon="bus"></i><span data-bg="Спирки">Bus stops</span></button>
+          <button data-transit-tab="stations" aria-pressed="false"><i data-icon="rail"></i><span data-bg="Гари">Stations</span></button>
+        </div>
+        <div class="view-switch" role="group" aria-label="Display mode" data-bg-aria="Изглед">
+          <button id="map-view" aria-pressed="true"><i data-icon="map"></i><span data-bg="Карта">Map</span></button>
+          <button id="list-view" aria-pressed="false"><i data-icon="list"></i><span data-bg="Списък">List</span></button>
+        </div>
+      </div>
+      <div id="list-search-slot"></div>
+      <div id="route-bar" hidden></div>
+      <div id="transit-live" hidden>
+        <div class="transit-live-reading"><strong id="transit-live-status" role="status"></strong><small id="transit-live-time"></small><small id="transit-motion-note" hidden data-bg="Движението между GPS отчетите е приблизително.">Movement between GPS updates is estimated.</small></div>
+        <div class="transit-live-tools">
+          <button type="button" class="text-btn" id="fit-live-buses" hidden><span data-bg="Покажи автобусите на картата">Show buses on map</span></button>
+          <span id="transit-live-sources"></span>
+        </div>
+        <details id="bus-arrivals" open hidden>
+          <summary><i data-icon="bus"></i><span data-bg="Следващи спирки и часове на пристигане">Next stops and arrivals</span><i data-icon="chevron-down"></i></summary>
+          <ul id="bus-arrival-list"></ul>
+        </details>
+      </div>
+      <div class="workspace" id="workspace">
+        <div class="map-panel" id="map-panel">
+          <div id="map" aria-label="Interactive Dobrich map" data-bg-aria="Интерактивна карта на Добрич"></div>
+          <div id="map-search-slot">
+            <label class="search-box" id="search-box">
+              <i data-icon="search"></i><input id="query" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search spots and events" aria-label="Search spots and events"><kbd aria-hidden="true">/</kbd>
+            </label>
+            <span id="map-empty" data-bg="Няма намерени резултати">No matching results</span>
+          </div>
+          <button type="button" id="map-fullscreen" aria-controls="map-panel" aria-label="Full-screen map"></button>
+          <div class="map-compass" title="North is up" data-bg-title="Север е нагоре" aria-label="North is up" data-bg-aria="Север е нагоре"><b data-bg="С">N</b><span></span></div>
+          <div class="map-controls">
+            <div class="zoom-stack"><button id="zoom-in" aria-label="Zoom in" data-bg-aria="Приближаване" title="Zoom in" data-bg-title="Приближаване"><i data-icon="plus"></i></button><button id="zoom-out" aria-label="Zoom out" data-bg-aria="Отдалечаване" title="Zoom out" data-bg-title="Отдалечаване"><i data-icon="minus"></i></button></div>
+            <button id="recenter" aria-label="Recenter on Dobrich" data-bg-aria="Центриране върху Добрич" title="Recenter on Dobrich" data-bg-title="Центриране върху Добрич"><i data-icon="crosshair"></i></button>
+          </div>
+          <div class="map-legend" id="legend" aria-label="Map legend" data-bg-aria="Легенда на картата"></div>
+          <div id="transit-selected-bus" role="region" aria-label="Bus details" data-bg-aria="Данни за автобуса" hidden>
+            <div class="selected-arrival-copy"></div>
+            <button type="button" class="selected-arrival-close" aria-label="Close bus details" data-bg-aria="Затвори данните за автобуса"><i data-icon="close"></i></button>
+          </div>
+        </div>
+        <section class="directory" aria-labelledby="directory-title">
+          <header class="directory-head">
+            <div class="directory-title"><h2 id="directory-title">Local spots</h2><span id="result-count" class="count"></span></div>
+            <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Sort results" data-bg-aria="Подреждане на резултатите"><option value="recommended" data-bg="Препоръчани">Recommended</option><option value="rating" data-bg="Оценка в справочника" title="Sort by the directory score, including saved scores." data-bg-title="Подреждане по оценката в справочника, включително запазените оценки.">Directory rating</option><option value="nearby" data-bg="Най-близки">Nearest</option><option value="name" data-bg="По азбучен ред">Name A–Z</option><option value="soonest" data-bg="Предстоящи първо">Soonest event</option></select><i data-icon="chevron-down"></i></label>
+          </header>
+          <div id="result-list" class="result-list"></div>
+          <button type="button" class="text-btn" id="more-results"><span data-bg="Вижте всички резултати">View all results</span><i data-icon="arrow-right"></i></button>
+        </section>
+      </div>
+      <span id="announcement" class="sr-only" aria-live="polite"></span>
+      <div id="transport-info" hidden></div>
+    </section>
+    <section class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
+      <div class="section-head"><div class="section-title"><span class="event-icon"><i data-icon="calendar"></i></span><h2 id="upcoming-title"><span data-bg="Предстои в Добрич">Coming up in Dobrich</span></h2></div><button id="all-events" class="text-btn"><span data-bg="Всички събития">View all events</span><i data-icon="arrow-right"></i></button></div>
+      <div id="event-cards" class="event-cards"></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span><img src="assets/atlas.svg" width="22" height="22" alt="">POCKET TX</span><button id="sources"><span data-bg="Източници и автори">Sources &amp; credits</span><i data-icon="external"></i></button></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <dialog id="saved-error" aria-labelledby="saved-error-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="saved-error-title" data-bg="Запазени места">Saved places</h2>
+      <p class="description" id="saved-error-text"></p>
+      <button class="action primary" data-bg="Затвори">Close</button>
+    </form>
+  </dialog>
+  <dialog id="wifi-account" aria-labelledby="wifi-account-title">
+    <div class="dialog-body">
+      <form method="dialog"><button class="dialog-close" aria-label="Close" data-bg-aria="Затваряне"><i data-icon="close"></i></button></form>
+      <h2 id="wifi-account-title" data-bg="Защитена връзка за профила ви">Secure access to your account</h2>
+      <p class="description" data-bg="За достъп до отметките в профила, дневника и плана за деня използвайте защитената връзка на хотспота.">Use the secure hotspot connection to access your account’s saved places, journal and day plan.</p>
+      <div class="actions"><a class="action primary" id="wifi-account-link" data-bg="Продължете към защитената връзка">Continue to the secure connection</a></div>
+      <a class="source-link" id="wifi-saved-import" hidden data-bg="Прехвърли старите отметки от това устройство">Bring older bookmarks from this device</a>
+      <details>
+        <summary data-bg="За първи път на това устройство?">First visit on this device?</summary>
+        <p class="description" data-bg="За да влезете, устройството ви трябва да се доверява на сертификата на хотспота. Сравнете неговия SHA-256 отпечатък с този на компютъра на домакина, преди да го добавите като доверен.">To sign in, your device must trust the hotspot certificate. Compare its SHA-256 fingerprint with the one on the host PC before trusting it.</p>
+        <a class="source-link" href="/hotspot-ca.cer" download data-bg="Изтеглете публичния сертификат">Download the public certificate</a>
+      </details>
+    </div>
+  </dialog>
+  <noscript>Включете JavaScript, за да разгледате картата. / Enable JavaScript to explore the map and listings.</noscript>
+</body>
+</html>

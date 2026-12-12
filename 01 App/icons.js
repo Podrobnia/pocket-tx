@@ -1,0 +1,40 @@
+// Outline icons share a 24 px grid and inherit their button's text color.
+window.AtlasIcon = (() => {
+  const paths = {
+    fitness:'<g transform="rotate(-35 12 12)"><path d="M7 12h10M2 10v4m20-4v4"/><rect x="4" y="7" width="3" height="10" rx="1"/><rect x="17" y="7" width="3" height="10" rx="1"/></g>',
+    journal:'<path d="M5 6a2 2 0 0 1 2-2h12v16H7a2 2 0 0 1-2-2V6Zm0 12a2 2 0 0 1 2-2h12M9 4v12m3-8h4"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/>',
+    moon:'<path d="M20.5 14.7A9 9 0 0 1 9.3 3.5a9 9 0 1 0 11.2 11.2Z"/>',
+    bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 3v2h8V3M7 19v2m10-2v2"/><circle cx="8" cy="15.5" r=".8"/><circle cx="16" cy="15.5" r=".8"/>',
+    rail:'<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14m-7-7v7M8 18l-3 4m11-4 3 4M7 20h10"/><circle cx="8.5" cy="14" r=".8"/><circle cx="15.5" cy="14" r=".8"/>',
+    route:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h7.5a3 3 0 0 1 0 6h-7a3 3 0 0 0 0 6H16"/>',
+    walk:'<circle cx="14" cy="4" r="1.7"/><path d="m5 13 2-4 5-2 4 5 4 1m-8-6-2 7 5 3 1 5m-6-8-2 5-4 3"/>',
+    traffic:'<rect x="7" y="2" width="10" height="17" rx="3"/><circle cx="12" cy="6" r=".8"/><circle cx="12" cy="10.5" r=".8"/><circle cx="12" cy="15" r=".8"/><path d="M12 19v3M5 6 3 4m16 2 2-2"/>',
+    nightlife:'<path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="16" rx="3" ry="2.4"/>',
+    sights:'<path d="m2 8 10-5 10 5H2Zm2 12h16M3 22h18M6 10v7m4-7v7m4-7v7m4-7v7"/>',
+    youth:'<path d="m3 13 3 2h12l3-2M7 15l1 2m9-2-1 2"/><circle cx="8" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/><path d="m12 2 .8 2.2L15 5l-2.2.8L12 8l-.8-2.2L9 5l2.2-.8z"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',
+    bookmark:'<path d="M6 4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V21l-6-4-6 4z"/>',
+    pin:'<path d="M19.5 10c0 5.3-7.5 11-7.5 11s-7.5-5.7-7.5-11a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.4"/>',
+    grid:'<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.4"/>',
+    coffee:'<path d="M4.5 9.5h12v5.3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 10h1.7a2.8 2.8 0 1 1 0 5.6h-1.7M3.3 21h15M7.5 3.2v2.5M11 2.2v3.5M14.4 3.2v2.5"/>',
+    burger:'<path d="M3.4 10.1a8.6 7.3 0 0 1 17.2 0ZM3 14c2-2 3.2 2 5.3 0s3.2 2 5.3 0 3.2 2 5.2 0c1-.9 1.6-.6 2.2-.3M3.5 17.5h17l-.8 2a2 2 0 0 1-1.8 1.2H6.1a2 2 0 0 1-1.8-1.2zM9 6.5h.2M13.5 5.7h.2"/>',
+    restaurant:'<path d="M4.5 3v5a3 3 0 0 0 6 0V3m-3 0v18m11 0V3c-3 2-4.5 6-4.5 10h4.5"/>',
+    calendar:'<rect x="3.5" y="5.2" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h2M14 14h2"/>',
+    map:'<path d="m3 5.5 6-2.3 6 2.7 6-2.3v14.8l-6 2.3-6-2.7-6 2.3zM9 3.5v14.7M15 5.9v14.8"/>',
+    list:'<path d="M8.5 6h12M8.5 12h12M8.5 18h12M3.5 6h.1M3.5 12h.1M3.5 18h.1"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.6"/><path d="m15.4 15.4 4.9 4.9"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+    expand:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/>',
+    shrink:'<path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/>',
+    crosshair:'<circle cx="12" cy="12" r="6.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.7"/>',
+    sort:'<path d="M4 6h16M4 12h11M4 18h6"/>',
+    'chevron-down':'<path d="m6 9 6 6 6-6"/>','arrow-right':'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    external:'<path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/>',
+    star:'<path d="m12 2.8 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor" stroke="none"/>',
+    close:'<path d="m6 6 12 12M18 6 6 18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    directions:'<path d="m12 2 10 10-10 10L2 12Z"/><path d="M8 15v-4h8m-3-3 3 3-3 3"/>'
+  };
+  return name => '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || '') + '</svg>';
+})();

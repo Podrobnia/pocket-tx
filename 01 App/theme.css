@@ -1,0 +1,86 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17171e;
+  --surface: #21212a;
+  --raised: #2b2b36;
+  --ink: #f0edf4;
+  --muted: #bbb5c4;
+  --line: #41404b;
+  --purple: #c8a9eb;
+  --pale: #3a2f47;
+  --coffee: #c4a4e8;
+  --food: #efa07c;
+  --events: #86cbb6;
+  --active: #674785;
+}
+
+[data-theme="dark"] :is(.masthead, .directory, .event-card, dialog, #route-bar, .skip:focus) {
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.wordmark span, .count, #saved-count) {
+  color: var(--purple);
+  background: var(--pale);
+}
+[data-theme="dark"] :is(.main-nav button, .view-switch button, .sort, .search-box .icon, .footer,
+  .save, .spot-meta, .spot-address, .native-name, .route-row > button > .icon) { color: var(--muted); }
+[data-theme="dark"] :is(.main-nav button[aria-current], .main-nav button:hover, .footer button:hover,
+  .text-btn:hover, .source-link, .save:hover, .save[aria-pressed="true"], .empty > .icon) { color: var(--purple); }
+[data-theme="dark"] :is(.filters, .result-list) { scrollbar-color: #57515f transparent; }
+[data-theme="dark"] .filters button {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.filters button:hover, .event-card:hover) { border-color: #9c83b2; }
+[data-theme="dark"] :is(.filters button[aria-pressed="true"], .action.primary, .traffic-switch button[aria-pressed="true"]) {
+  color: #fff;
+  background: var(--active);
+  border-color: #9474ad;
+}
+[data-theme="dark"] .view-switch { background: #1c1c24; border-color: var(--line); }
+[data-theme="dark"] .view-switch [aria-pressed="true"] { color: #ecdcfa; background: #3d3349; }
+[data-theme="dark"] :is(.map-panel, .traffic-canvas) { background: #252932; border-color: var(--line); }
+[data-theme="dark"] :is(.search-box, .map-controls button, .map-legend, .dialog-close, .line-toolbar select,
+  .service-controls input, .service-controls select, .traffic-status:not(:empty)) {
+  color: var(--ink);
+  background: var(--raised);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.map-controls button:hover, .dialog-close:hover) { background: var(--pale); }
+[data-theme="dark"] .search-box input::placeholder { color: var(--muted); }
+[data-theme="dark"] :is(kbd, .zoom-stack, #recenter, .action, .spot, .stop-times li) { border-color: var(--line); }
+[data-theme="dark"] kbd { color: var(--muted); }
+[data-theme="dark"] .map-compass { color: #f0e3fa; }
+[data-theme="dark"] .map-compass span { background: linear-gradient(to bottom, #f1e4ff 50%, #877796 50%); }
+[data-theme="dark"] :is(.spot:hover, .spot:focus-within, .route-row > button:hover) { background: #292832; }
+[data-theme="dark"] .spot.is-selected { background: #322c3b; box-shadow: inset 3px 0 var(--purple); }
+[data-theme="dark"] :is(.spot-photo, .dialog-picture) { background-color: var(--raised); }
+[data-theme="dark"] :is(.category.food, [data-filter="food"] .icon) { color: var(--food); }
+[data-theme="dark"] :is(.category.restaurant, [data-filter="restaurant"] .icon) { color: #b7d398; }
+[data-theme="dark"] :is(.category.nightlife, [data-filter="nightlife"] .icon) { color: #e7a3c7; }
+[data-theme="dark"] :is(.category.sights, [data-filter="sights"] .icon) { color: #e3c184; }
+[data-theme="dark"] :is(.category.youth, [data-filter="youth"] .icon) { color: #8dc9d9; }
+[data-theme="dark"] :is(.category.fitness, [data-filter="fitness"] .icon) { color: #f2ada9; }
+[data-theme="dark"] :is(.category.bus, .category.rail) { color: #acc9ec; }
+[data-theme="dark"] .filters button[aria-pressed="true"] .icon { color: white; }
+[data-theme="dark"] .pictogram { background: #383449; color: #c9b8e4; }
+[data-theme="dark"] .pictogram.sights { background: #3c352b; color: #dec08a; }
+[data-theme="dark"] .pictogram.restaurant { background: #2e3829; color: #b7d398; }
+[data-theme="dark"] .pictogram.youth { background: #273b42; color: #9ccdd3; }
+[data-theme="dark"] .pictogram.fitness { background: #432e32; color: #f2ada9; }
+[data-theme="dark"] .pictogram.bus { background: #293645; color: #a4c4e1; }
+[data-theme="dark"] .pictogram.rail { background: #373044; color: #ceb4e5; }
+[data-theme="dark"] :is(.event-icon, .event-date) { background: #273c35; color: var(--events); }
+[data-theme="dark"] :is(.spot-meta strong, .detail-line, .description, .sources p,
+  .route-row > button > span:nth-child(2)) { color: #d5cfdb; }
+[data-theme="dark"] .save[aria-pressed="true"] .icon { fill: var(--purple); }
+[data-theme="dark"] .route-notice { color: #e8c98c; }
+[data-theme="dark"] .line-no {
+  color: #f6f1fa;
+  background: color-mix(in srgb, var(--line-color) 25%, #34323c);
+  border-color: color-mix(in srgb, var(--line-color) 58%, #e8dfea);
+}
+[data-theme="dark"] .stop-number { color: #b6d2ed; background: #2b3747; border-color: #536277; }
+[data-theme="dark"] dialog::backdrop { background: #0e0c16a8; }
+[data-theme="dark"] :focus-visible { outline-color: #d0adef; }
